@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.x",
-    "@yeoman/adapter": "^4.0.2",
+    "@yeoman/adapter": "^4.0.3",
     "jsonc-parser": "^3.3.1",
     "yeoman-environment": "^6.1.0",
     "yeoman-test": "^11.6.0"
