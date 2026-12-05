@@ -27,11 +27,13 @@ describe('integration tests', { timeout: 12 * 60 * 1000 }, () => {
 		return mkdtempSync(path.join(os.tmpdir(), 'foo-'));
 	}
 
-	// Advisories in transitive dependencies of generated projects that no released version resolves yet.
+	// Advisories in transitive dependencies that upstream packages' released version ranges do not resolve yet.
 	const ignoredAdvisories = new Set([
 		'https://github.com/advisories/GHSA-73rr-hh4g-fpgx', // diff
 		'https://github.com/advisories/GHSA-3g3m-2fjr-6pw4', // glob, via mocha and @vscode/test-cli
 		'https://github.com/advisories/GHSA-g3hv-75wg-m249', // minimatch, via mocha and c8
+		'https://github.com/advisories/GHSA-qxr8-q827-836c', // glob, via @vscode/test-cli
+		'https://github.com/advisories/GHSA-c859-jr93-m5j4', // minimatch, via mocha, glob and c8
 	]);
 
 	async function checkAudit(cwd) {
