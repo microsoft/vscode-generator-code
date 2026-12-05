@@ -8,6 +8,8 @@ We have written a Yeoman generator to help get you started. We plan to add templ
 
 ## Install the Generator
 
+Node.js 24.x is required.
+
 Install Yeoman and the VS Code Extension generator:
 
 ```bash
