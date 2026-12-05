@@ -33,6 +33,7 @@ describe('integration tests', { timeout: 12 * 60 * 1000 }, () => {
 		'https://github.com/advisories/GHSA-3g3m-2fjr-6pw4', // glob, via mocha and @vscode/test-cli
 		'https://github.com/advisories/GHSA-g3hv-75wg-m249', // minimatch, via mocha and c8
 		'https://github.com/advisories/GHSA-qxr8-q827-836c', // glob, via @vscode/test-cli
+		'https://github.com/advisories/GHSA-c6wh-w8c3-cv3g', // glob, via mocha and @vscode/test-cli
 		'https://github.com/advisories/GHSA-c859-jr93-m5j4', // minimatch, via mocha, glob and c8
 	]);
 
