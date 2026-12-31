@@ -50,6 +50,15 @@ describe('test code generator', { timeout: 20000 }, () => {
 
 	/**
 	 * @param {import('yeoman-test').RunResult} runResult
+	 * @param {String} extensionName
+	 */
+	function assertCommandTsTypes(runResult, extensionName) {
+		const tsconfigBody = parse(runResult.fs.read(`${extensionName}/tsconfig.json`));
+		runResult.assertObjectContent(tsconfigBody, { compilerOptions: { types: ['node', 'mocha'] } });
+	}
+
+	/**
+	 * @param {import('yeoman-test').RunResult} runResult
 	 */
 	function cleanup(runResult) {
 		try {
@@ -639,6 +648,7 @@ describe('test code generator', { timeout: 20000 }, () => {
 			assertFiles(runResult, 'testCom', ['src/extension.ts', 'src/test/extension.test.ts', 'tsconfig.json']);
 
 			runResult.assertJsonFileContent('testCom/package.json', expectedPackageJSON);
+			assertCommandTsTypes(runResult, 'testCom');
 		} finally {
 			cleanup(runResult);
 		}
@@ -866,6 +876,7 @@ describe('test code generator', { timeout: 20000 }, () => {
 			assertFiles(runResult, 'testCom', ['src/extension.ts', 'src/test/extension.test.ts', 'tsconfig.json', 'webpack.config.js']);
 
 			runResult.assertJsonFileContent('testCom/package.json', expectedPackageJSON);
+			assertCommandTsTypes(runResult, 'testCom');
 		} finally {
 			cleanup(runResult);
 		}
@@ -1006,6 +1017,7 @@ describe('test code generator', { timeout: 20000 }, () => {
 			assertFiles(runResult, 'testCom', ['src/extension.ts', 'src/test/extension.test.ts', 'tsconfig.json', '.yarnrc', 'esbuild.js']);
 
 			runResult.assertJsonFileContent('testCom/package.json', expectedPackageJSON);
+			assertCommandTsTypes(runResult, 'testCom');
 		} finally {
 			cleanup(runResult);
 		}
